@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "real_city_generator"
+version = "1.0.0"
+name = "Real City Generator"
+tagline = "Generate 3D cities from OpenStreetMap with real elevation"
+maintainer = "Real City Generator authors"
+type = "add-on"
+
+tags = ["Add Mesh", "Import-Export", "Scene"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Download OpenStreetMap data and elevation tiles"
+files = "Cache downloaded map data and read local .osm files"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc"]

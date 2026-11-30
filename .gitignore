@@ -1,0 +1,7 @@
+# downloaded map/elevation data, test renders
+.cache/
+# built add-on zips
+dist/
+__pycache__/
+*.pyc
+*.blend1
