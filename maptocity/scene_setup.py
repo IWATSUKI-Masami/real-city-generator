@@ -94,7 +94,7 @@ def setup_lighting(context, s):
     except (AttributeError, TypeError):
         pass
     night_bg = nt.nodes.new("ShaderNodeBackground")
-    night_bg.inputs["Color"].default_value = (0.004, 0.008, 0.02, 1)
+    night_bg.inputs["Color"].default_value = (0.008, 0.014, 0.035, 1)
     night_bg.inputs["Strength"].default_value = 1.0
     mix = nt.nodes.new("ShaderNodeMixShader")
     mix.inputs[0].default_value = night
