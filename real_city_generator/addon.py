@@ -1,4 +1,5 @@
 """Blender UI: properties, panel and operators."""
+import math
 import os
 import tempfile
 import threading
@@ -59,6 +60,16 @@ def _redraw():
                 a.tag_redraw()
 
 
+def _live_light(self, context):
+    """Once Sun & Sky has been applied, update it live while sliders move."""
+    if bpy.data.objects.get("RCG_Sun") is None or self.running:
+        return
+    try:
+        scene_setup.setup_lighting(context, self)
+    except Exception:
+        traceback.print_exc()
+
+
 class RCG_Settings(bpy.types.PropertyGroup):
     area_mode: EnumProperty(name="Area", items=[
         ('MAP', "Map", "Area picked on the browser map"),
@@ -93,13 +104,21 @@ class RCG_Settings(bpy.types.PropertyGroup):
     cars: BoolProperty(name="Parked Cars", default=True)
     surroundings: BoolProperty(name="Surroundings", default=True, description="Extend ground to the horizon")
     auto_light: BoolProperty(name="Set up Sun, Sky & Camera", default=True)
-    time_of_day: FloatProperty(name="Time of Day (h)", default=15.0, min=0.0, max=24.0,
-                               description="Local solar time; below sunrise/after sunset gives a night scene")
-    day_of_year: IntProperty(name="Day of Year", default=172, min=1, max=365)
-    haze: FloatProperty(name="Haze", default=0.3, min=0.0, max=1.0)
-    sky_strength: FloatProperty(name="Sky Strength", default=0.2, min=0.0, max=5.0)
-    exposure: FloatProperty(name="Exposure", default=0.0, min=-10.0, max=10.0)
-    engine: EnumProperty(name="Engine", items=[('EEVEE', "EEVEE", ""), ('CYCLES', "Cycles", "")], default='EEVEE')
+    time_of_day: FloatProperty(name="Time of Day (h)", default=15.0, min=0.0, max=24.0, update=_live_light,
+                               description="Local solar time (12 = noon). Before sunrise / after sunset gives a "
+                                           "night scene with lit windows and street lamps")
+    day_of_year: IntProperty(name="Day of Year", default=172, min=1, max=365, update=_live_light,
+                             description="Day of the year (1 = Jan 1, 172 = summer solstice, 355 = winter solstice); "
+                                         "changes how high the sun climbs")
+    haze: FloatProperty(name="Haze", default=0.3, min=0.0, max=1.0, update=_live_light,
+                        description="Amount of dust/haze in the air: higher gives a paler, softer sky")
+    sky_strength: FloatProperty(name="Sky Strength", default=0.2, min=0.0, max=5.0, update=_live_light,
+                                description="Brightness of the sky light (fill light in shadows)")
+    exposure: FloatProperty(name="Exposure", default=0.0, min=-10.0, max=10.0, update=_live_light,
+                            description="Overall image brightness in stops (+1 = twice as bright)")
+    engine: EnumProperty(name="Engine", items=[('EEVEE', "EEVEE", "Fast, real-time"),
+                                               ('CYCLES', "Cycles", "Slower, path traced")],
+                         default='EEVEE', update=_live_light)
     status: StringProperty(name="Status", default="")
     elapsed: StringProperty(name="Elapsed", default="")
     progress: FloatProperty(default=0.0)
@@ -339,6 +358,7 @@ class RCG_OT_generate(bpy.types.Operator):
             if s.auto_light:
                 scene_setup.setup_lighting(context, s)
                 scene_setup.hero_camera(context)
+                scene_setup.show_rendered(context)
         except Exception as e:
             traceback.print_exc()
             s.status = "Error while building: %s" % e
@@ -355,11 +375,20 @@ class RCG_OT_generate(bpy.types.Operator):
 class RCG_OT_lighting(bpy.types.Operator):
     bl_idname = "rcg.lighting"
     bl_label = "Apply Sun & Sky"
-    bl_description = "Set up sun, sky, haze and night lighting for the chosen time"
+    bl_description = ("Set up sun, sky, haze and night lighting for the chosen time, "
+                      "and switch the viewport to Rendered shading so you can see it")
 
     def execute(self, context):
         e, a = scene_setup.setup_lighting(context, context.scene.rcg)
-        self.report({'INFO'}, "Sun elevation %.1f deg" % (e * 57.2958))
+        scene_setup.show_rendered(context)
+        deg = math.degrees(e)
+        if deg < -6:
+            when = "night"
+        elif deg < 0:
+            when = "twilight"
+        else:
+            when = "day"
+        self.report({'INFO'}, "Sun %.0f deg above horizon (%s). Viewport set to Rendered shading" % (deg, when))
         return {'FINISHED'}
 
 
@@ -489,6 +518,11 @@ class RCG_PT_render(bpy.types.Panel):
         col.prop(s, "exposure")
         L.row().prop(s, "engine", expand=True)
         L.operator("rcg.lighting", icon='LIGHT_SUN')
+        sd = context.space_data
+        if sd is not None and getattr(sd, "type", "") == 'VIEW_3D' and sd.shading.type in ('SOLID', 'WIREFRAME'):
+            box = L.box()
+            box.label(text="Lighting is hidden in Solid view", icon='INFO')
+            box.prop(sd.shading, "type", text="")
         g = L.grid_flow(columns=2, even_columns=True, align=True)
         for k, label, icon in (("HERO", "Hero", 'CAMERA_DATA'), ("ORBIT", "Orbit", 'ORIENTATION_GIMBAL'),
                                ("FLYOVER", "Flyover", 'CURVE_PATH'), ("WALK", "Walk", 'ARMATURE_DATA')):

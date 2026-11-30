@@ -122,6 +122,18 @@ def setup_lighting(context, s):
     return elev, az
 
 
+def show_rendered(context):
+    """Switch every 3D viewport to Rendered shading (Solid shading hides sun, sky and materials)."""
+    screen = context.screen
+    if screen is None:
+        return
+    for area in screen.areas:
+        if area.type == 'VIEW_3D':
+            sp = area.spaces.active
+            sp.shading.type = 'RENDERED'
+            sp.clip_end = max(sp.clip_end, 40000)
+
+
 # ---------------------------------------------------------------- cameras
 
 def _camera(name, lens=35.0):
