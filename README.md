@@ -11,6 +11,12 @@
 
 上の 3 枚は、いずれも EEVEE で 1280 × 720 にレンダリングした例です。
 
+| Flyover カメラ（16 時半） | Flyover カメラ（21 時） |
+|---|---|
+| ![昼の Flyover アニメーション](docs/images/flyover_day.webp) | ![夜の Flyover アニメーション](docs/images/flyover_night.webp) |
+
+Flyover カメラのアニメーション（12 秒）を、そのまま EEVEE でレンダリングしたものです（表示用に縮小しています）。
+
 ## インストール
 
 1. 配布用 zip を作ります（`dist/maptocity-1.0.0.zip` ができます）。
