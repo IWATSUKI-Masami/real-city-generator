@@ -34,7 +34,7 @@ quality = argv[3] if len(argv) > 3 else "BALANCED"
 out = argv[4] if len(argv) > 4 else os.path.join(ROOT, ".cache", "render.png")
 hour = float(argv[5]) if len(argv) > 5 else 15.0
 
-import real_city_generator as rcg  # noqa: E402
+import maptocity as rcg  # noqa: E402
 
 rcg.register()
 
@@ -49,7 +49,7 @@ s.quality = quality
 s.time_of_day = hour
 
 # online_access is read-only and False in factory/background mode: bypass the check for testing
-from real_city_generator import addon  # noqa: E402
+from maptocity import addon  # noqa: E402
 
 t = time.time()
 op = addon.RCG_OT_generate

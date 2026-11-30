@@ -8,7 +8,7 @@ from mathutils.geometry import tessellate_polygon
 
 from . import materials as MATS
 
-ROOT_NAME = "RealCity"
+ROOT_NAME = "MapToCity"
 ASSETS_NAME = "RCG_Assets"
 
 

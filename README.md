@@ -1,4 +1,4 @@
-# Real City Generator（Blender アドオン）
+# MapToCity（Blender アドオン）
 
 実在する場所を地図で選び、OpenStreetMap のデータと実際の標高から 3D の街を Blender 内に生成するアドオンです。
 対応バージョンは Blender 4.2 以降（Blender 5.3 で動作確認済み）、レンダーエンジンは EEVEE と Cycles に対応しています。
@@ -13,7 +13,7 @@
 
 ## インストール
 
-1. 配布用 zip を作ります（`dist/real_city_generator-1.0.0.zip` ができます）。
+1. 配布用 zip を作ります（`dist/maptocity-1.0.0.zip` ができます）。
 
    ```powershell
    python tools/build_zip.py
@@ -21,11 +21,11 @@
 
 2. Blender で **編集 > プリファレンス > アドオン** を開き、右上の ▼ メニューから **ディスクからインストール** を選んで、上の zip を指定します。
 3. **プリファレンス > システム > ネットワーク > オンラインアクセスを許可** をオンにします。オフにしている場合は、ローカルの .osm ファイルしか使えません。
-4. 3D ビューポートで `N` キーを押してサイドバーを開き、**Real City** タブを使います。
+4. 3D ビューポートで `N` キーを押してサイドバーを開き、**MapToCity** タブを使います。
 
 ## 使い方
 
-<img src="docs/images/panel.png" align="right" width="250" alt="Real City タブのパネル">
+<img src="docs/images/panel.png" align="right" width="250" alt="MapToCity タブのパネル">
 
 ### 1. 範囲を選ぶ（Area）
 

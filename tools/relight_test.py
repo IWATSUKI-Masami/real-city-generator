@@ -9,8 +9,8 @@ import bpy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-import real_city_generator as rcg  # noqa: E402
-from real_city_generator import scene_setup  # noqa: E402
+import maptocity as rcg  # noqa: E402
+from maptocity import scene_setup  # noqa: E402
 
 a = sys.argv[sys.argv.index("--") + 1:]
 out, hour, sky = a[0], float(a[1]), float(a[2])

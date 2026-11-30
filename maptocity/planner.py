@@ -943,8 +943,16 @@ class CityPlanner:
                     if dist < walk_best[0]:
                         tx, ty = G.tangent_at(pl, Ltot / 2)
                         walk_best = (dist, (mx, my, H(mx, my) + zoff, math.atan2(ty, tx)))
-                if hw in ("motorway", "trunk", "primary") and Ltot > flyover[0]:
-                    flyover = (Ltot, [(p[0], p[1]) for p in pl])
+                if hw in ("motorway", "trunk", "primary", "secondary"):
+                    # roads extend beyond the city; keep the camera path over the generated area
+                    x0, y0, x1, y1 = self.rect
+                    mg = 0.08 * min(x1 - x0, y1 - y0)
+                    for run in G.clip_polyline(pl, (x0 + mg, y0 + mg, x1 - mg, y1 - mg)):
+                        rl = sum(math.hypot(run[k + 1][0] - run[k][0], run[k + 1][1] - run[k][1])
+                                 for k in range(len(run) - 1))
+                        rank = rl * (1.0 if hw != "secondary" else 0.6)
+                        if rank > flyover[0] and len(run) >= 2:
+                            flyover = (rank, [(p[0], p[1]) for p in run])
             if not is_car:
                 continue
             keep = G.subtract_intervals(Ltot, cuts)

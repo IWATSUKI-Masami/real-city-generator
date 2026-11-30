@@ -206,6 +206,14 @@ def orbit_camera(context, frames=480):
     return cam
 
 
+def _top_z():
+    """World-space height of the tallest building roof (0 if no buildings)."""
+    ob = bpy.data.objects.get("RCG_Buildings")
+    if ob is None or ob.type != 'MESH':
+        return 0.0
+    return max((ob.matrix_world @ Vector(c)).z for c in ob.bound_box)
+
+
 def flyover_camera(context, frames=600):
     m, cx, cy, size, gz = _extent()
     root = bpy.data.collections.get(ROOT_NAME)
@@ -213,10 +221,21 @@ def flyover_camera(context, frames=600):
     if root is not None and "rcg_flyover" in root:
         flat = list(root["rcg_flyover"])
         pts = [(flat[i], flat[i + 1]) for i in range(0, len(flat), 2)]
-    if not pts or len(pts) < 2:
-        r = size * 0.35
-        pts = [(cx + r * math.cos(a / 24 * 2 * math.pi), cy + r * math.sin(a / 24 * 2 * math.pi)) for a in range(25)]
-    alt = gz + 90.0
+    plen = sum(math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
+               for i in range(len(pts) - 1)) if pts and len(pts) >= 2 else 0.0
+    yaw = 0.0
+    if plen < size * 0.5:
+        # no long main road inside the area: swing around the city in a closing arc,
+        # turned toward the centre so the city stays in frame the whole time
+        pts = []
+        for i in range(17):
+            t = i / 16.0
+            a = math.radians(-135.0 + 230.0 * t)
+            r = size * (0.62 - 0.22 * t)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        yaw = math.radians(80.0)
+    # fly well above the tallest building so the camera never clips through a tower
+    alt = max(gz + 90.0, _top_z() + 60.0)
     cu = bpy.data.curves.get("RCG_Flyover_Path") or bpy.data.curves.new("RCG_Flyover_Path", 'CURVE')
     cu.splines.clear()
     cu.dimensions = '3D'
@@ -242,7 +261,7 @@ def flyover_camera(context, frames=600):
     fc = con.driver_add("offset_factor")
     fc.driver.expression = "min(max((frame - %d) / %d, 0), 1)" % (context.scene.frame_start, frames)
     # the camera itself looks forward and slightly down
-    cam.rotation_euler = (math.radians(75), 0, 0)
+    cam.rotation_euler = (math.radians(62), 0, yaw)
     context.scene.frame_end = context.scene.frame_start + frames - 1
     _set_view(context, cam)
     return cam

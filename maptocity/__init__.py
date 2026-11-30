@@ -1,4 +1,4 @@
-"""Real City Generator - build 3D cities from OpenStreetMap inside Blender.
+"""MapToCity - build 3D cities from OpenStreetMap inside Blender.
 
 Map data (c) OpenStreetMap contributors (ODbL).
 """

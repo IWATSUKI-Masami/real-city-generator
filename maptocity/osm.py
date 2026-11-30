@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-USER_AGENT = "RealCityGenerator-Blender/1.0 (+https://www.openstreetmap.org/copyright)"
+USER_AGENT = "MapToCity-Blender/1.0 (+https://www.openstreetmap.org/copyright)"
 
 OVERPASS_URLS = [
     "https://overpass-api.de/api/interpreter",

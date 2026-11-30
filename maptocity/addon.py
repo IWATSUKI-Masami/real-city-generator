@@ -35,7 +35,7 @@ def _cache_dir():
     try:
         return bpy.utils.extension_path_user(__package__, path="cache", create=True)
     except Exception:
-        d = os.path.join(tempfile.gettempdir(), "real_city_generator_cache")
+        d = os.path.join(tempfile.gettempdir(), "maptocity_cache")
         os.makedirs(d, exist_ok=True)
         return d
 
@@ -263,7 +263,7 @@ class RCG_OT_generate(bpy.types.Operator):
         if not m.startswith(" "):
             self.step_t0 = time.time()
         self.msg = m.strip()
-        print("[RealCity] [%s]" % _fmt_time(time.time() - self.t0), m)
+        print("[MapToCity] [%s]" % _fmt_time(time.time() - self.t0), m)
 
     def status_text(self):
         step = time.time() - self.step_t0
@@ -424,10 +424,10 @@ class RCG_OT_clear(bpy.types.Operator):
 # ------------------------------------------------------------------ panels
 
 class RCG_PT_main(bpy.types.Panel):
-    bl_label = "Real City Generator"
+    bl_label = "MapToCity"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Real City"
+    bl_category = "MapToCity"
 
     def draw(self, context):
         s = context.scene.rcg
@@ -488,7 +488,7 @@ class RCG_PT_layers(bpy.types.Panel):
     bl_label = "Layers"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Real City"
+    bl_category = "MapToCity"
     bl_parent_id = "RCG_PT_main"
     bl_options = {'DEFAULT_CLOSED'}
 
@@ -504,7 +504,7 @@ class RCG_PT_render(bpy.types.Panel):
     bl_label = "Lighting & Cameras"
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
-    bl_category = "Real City"
+    bl_category = "MapToCity"
     bl_parent_id = "RCG_PT_main"
 
     def draw(self, context):

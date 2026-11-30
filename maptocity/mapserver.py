@@ -12,7 +12,7 @@ _lock = threading.Lock()
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Real City Generator - Pick Area</title>
+<title>MapToCity - Pick Area</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -36,7 +36,7 @@ button.on{outline:2px solid var(--acc)}
 </style></head><body>
 <div id="map"></div>
 <div id="panel">
- <h1>Real City Generator</h1>
+ <h1>MapToCity</h1>
  <div class="row"><input id="q" placeholder="Search a place (e.g. Shibuya, Tokyo)"><button id="go" style="flex:0 0 auto">Search</button></div>
  <div id="results"></div>
  <div class="row">

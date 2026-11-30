@@ -1,10 +1,10 @@
 schema_version = "1.0.0"
 
-id = "real_city_generator"
+id = "maptocity"
 version = "1.0.0"
-name = "Real City Generator"
+name = "MapToCity"
 tagline = "Generate 3D cities from OpenStreetMap with real elevation"
-maintainer = "Real City Generator authors"
+maintainer = "MapToCity authors"
 type = "add-on"
 
 tags = ["Add Mesh", "Import-Export", "Scene"]
