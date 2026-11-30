@@ -23,9 +23,9 @@ scene_setup.setup_lighting(bpy.context, s)
 {"HERO": scene_setup.hero_camera, "WALK": scene_setup.walk_camera, "ORBIT": scene_setup.orbit_camera}[cam](
     bpy.context)
 sc = bpy.context.scene
-sc.render.resolution_x, sc.render.resolution_y = 960, 540
+sc.render.resolution_x, sc.render.resolution_y = 1280, 720
 try:
-    sc.eevee.taa_render_samples = 16
+    sc.eevee.taa_render_samples = int(os.environ.get("RCG_SAMPLES", "16"))
 except AttributeError:
     pass
 sc.render.filepath = out
