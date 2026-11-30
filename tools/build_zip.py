@@ -18,4 +18,5 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
                 continue
             full = os.path.join(dp, name)
             z.write(full, os.path.relpath(full, SRC))
+    z.write(os.path.join(ROOT, "LICENSE"), "LICENSE")
 print(out)

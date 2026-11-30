@@ -56,6 +56,10 @@ python tools/test_planner.py 35.6595 139.7005 0.6 BALANCED
 
 上のコマンドは Blender 上で生成からレンダリングまでを通しで実行します。
 
+## ライセンス
+
+GNU General Public License v3.0 以降（[LICENSE](LICENSE) を参照）。
+
 ## クレジット
 
 地図データ © OpenStreetMap contributors（ODbL）。レンダリング画像や動画を公開するときは、このクレジットを表記してください。
